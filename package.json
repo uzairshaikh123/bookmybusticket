@@ -1,0 +1,11 @@
+{
+  "name": "bookmybusticket",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Spring Boot JSP bus reservation app",
+  "scripts": {
+    "start": "powershell -ExecutionPolicy Bypass -File scripts/start.ps1",
+    "build": "mvn.cmd -DskipTests clean package",
+    "azure:deploy": "mvn.cmd -DskipTests azure-webapp:deploy"
+  }
+}

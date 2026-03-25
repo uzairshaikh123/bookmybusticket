@@ -1,0 +1,30 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-parent</artifactId><version>3.3.3</version><relativePath/></parent>
+  <groupId>com.bookmybus</groupId><artifactId>bookmybusticket</artifactId><version>1.0.0</version><packaging>war</packaging>
+  <properties><java.version>17</java.version><azure.appName>bookmybusticket-app</azure.appName><azure.group>bookmybusticket-rg</azure.group><azure.region>centralindia</azure.region></properties>
+  <dependencies>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-web</artifactId></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-tomcat</artifactId><scope>provided</scope></dependency>
+    <dependency><groupId>org.apache.tomcat.embed</groupId><artifactId>tomcat-embed-jasper</artifactId></dependency>
+    <dependency><groupId>jakarta.servlet.jsp.jstl</groupId><artifactId>jakarta.servlet.jsp.jstl-api</artifactId><version>3.0.0</version></dependency>
+    <dependency><groupId>org.glassfish.web</groupId><artifactId>jakarta.servlet.jsp.jstl</artifactId><version>3.0.1</version></dependency>
+    <dependency><groupId>com.mysql</groupId><artifactId>mysql-connector-j</artifactId></dependency>
+    <dependency><groupId>com.h2database</groupId><artifactId>h2</artifactId><scope>runtime</scope></dependency>
+    <dependency><groupId>com.github.librepdf</groupId><artifactId>openpdf</artifactId><version>1.3.39</version></dependency>
+    <!-- JUnit 5, Mockito (incl. static mocks), MockMvc, AssertJ for unit and @WebMvcTest slice tests. -->
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-test</artifactId><scope>test</scope></dependency>
+  </dependencies>
+  <build><finalName>bookmybusticket</finalName><plugins>
+    <plugin><groupId>org.springframework.boot</groupId><artifactId>spring-boot-maven-plugin</artifactId></plugin>
+    <plugin><groupId>com.microsoft.azure</groupId><artifactId>azure-webapp-maven-plugin</artifactId><version>2.14.0</version><configuration>
+      <subscriptionId>${env.AZURE_SUBSCRIPTION_ID}</subscriptionId><resourceGroup>${azure.group}</resourceGroup><appName>${azure.appName}</appName><region>${azure.region}</region>
+      <runtime><os>Linux</os><javaVersion>Java 17</javaVersion><webContainer>Tomcat 10.0</webContainer></runtime>
+      <deployment><resources><resource><directory>${project.build.directory}</directory><includes><include>*.war</include></includes></resource></resources></deployment>
+    </configuration></plugin>
+  </plugins></build>
+  <!-- Spring Boot 3 WAR: JSP + JSTL + MySQL + OpenPDF; Azure plugin optional for cloud deploy. -->
+  <!-- Dependencies align servlets/filters with Spring MVC; tomcat provided scope for external container. -->
+  <!-- Build finalName bookmybusticket.war for predictable local and Azure artifact naming. -->
+</project>
